@@ -1,0 +1,11 @@
+# POSITIVE CONTROL (not a coding agent): a local composite action that installs
+# the toolchain and builds. Invokes no LLM/agent.
+name: setup-environment
+description: Install toolchain and build inference-router
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: sudo apt-get install -y cmake g++
+    - shell: bash
+      run: cmake -B build && cmake --build build
